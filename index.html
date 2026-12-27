@@ -6,6 +6,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Família Oliveira Tavares</title>
 <meta name="claude:search" content="Árvore genealógica interativa de uma família de Sergipe, em leque, com sete gerações. A pessoa toca em um nome para ver de onde veio a informação, vê tios e irmãos, um mapa, uma linha do tempo e as perguntas em aberto. Visual verde-escuro com amarelo. Também: family tree, genealogia, ancestrais.">
+<meta name="description" content="Nossa árvore genealógica, de Itabaiana, Frei Paulo e Carira. Toque em um nome para ver a história.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://thisisjorge.github.io/familia-oliveira-tavares/">
+<meta property="og:title" content="Família Oliveira Tavares">
+<meta property="og:description" content="Nossa árvore genealógica, de Itabaiana, Frei Paulo e Carira. Toque em um nome para ver a história.">
+<meta property="og:image" content="https://thisisjorge.github.io/familia-oliveira-tavares/previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b2119);--ink:light-dark(#12281f,#eef6ea);--mut:light-dark(#4b6156,#a9c2b3);--ln:light-dark(#cfdcd3,#28473a);--mata:light-dark(#0f4432,#071812);--ipe:#ffcb2e;--doc:#ffcb2e;--rel:#f3f7ee;--pro:#8fcf9f;--map:light-dark(#d9ead9,#17382b)}
@@ -138,7 +149,7 @@ t3:['Outros tios','Jorge tem mais irmãos. Mande os nomes para o Jorge Victor.',
 t4:['Veronica Oliveira','Irmã de Juliana. Tia do lado da mãe.','Veronica › José Onias e Josefa'],
 t5:['Adailson','Irmão de Juliana. Tio do lado da mãe.','Adailson › José Onias e Josefa'],
 t6:['Andrea Cristina','Irmã de Juliana. Tia e madrinha de Jorge Victor. Casou com Fernando Alves de Carvalho.','Andrea Cristina › José Onias e Josefa'],
-t7:['Fernando Alves de Carvalho','Em memória. Marido de Andrea Cristina, tio e padrinho de Jorge Victor. Ainda buscamos os pais e a cidade dele.','Fernando, casado com Andrea Cristina']};
+t7:['Fernando Alves de Carvalho','Em memória. Padrinho de Jorge Victor e avô de coração dele e de July Victoria. Foi casado com Andrea Cristina. Ainda buscamos os pais e a cidade dele.','Fernando, casado com Andrea Cristina']};
 const pes=n=>P[n]?Math.max(pes(2*n)+pes(2*n+1),ger(n)<4?2.6:1.1):0;
 const pt=(r,a)=>{a*=Math.PI/180;return (cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)};
 const qb=(s,m)=>s.split(' ').reduce((l,w)=>{const u=l.at(-1);if(u&&(u+' '+w).length<=m)l[l.length-1]=u+' '+w;else l.push(w);return l},[]);
@@ -146,7 +157,7 @@ let h='';
 const txt=(x,y,ro,L)=>`<text transform="translate(${x} ${y}) rotate(${ro})">${L.map((s,k)=>`<tspan x="0" y="${((k-(L.length-1)/2)*14+4).toFixed(1)}">${s}</tspan>`).join('')}</text>`;
 const mio=()=>{[['1','Jorge Victor'],['i2','Jorge Valentim'],['i3','July Victoria']].forEach(([id,nm],k)=>{const a=180+k*60,b=a+60,m=a+30,r=R[1],[x,y]=pt(76,m).split(' ');
 h+=`<g class="relato" role="button" tabindex="0" data-n="${id}" aria-label="${nm}, irmãos"><path d="M${cx} ${cy}L${pt(r,a)}A${r} ${r} 0 0 1 ${pt(r,b)}Z"/>${txt(x,y,m===270?0:m<270?m-180:m-360,nm.split(' '))}</g>`});
-[[40,'Tios do lado do pai',['t0','t1','t2','t3']],[700,'Tios do lado da mãe',['t4','t5','t6','t7']]].forEach(([x0,t,ids])=>{h+=`<text class="rot" x="${x0+310}" y="716">${t}</text>`;
+[[40,'Tios do lado do pai',['t0','t1','t2','t3']],[700,'Tios do lado da mãe',['t4','t5','t6']],[1165,'Avô de coração',['t7']]].forEach(([x0,t,ids])=>{h+=`<text class="rot" x="${x0+(ids.length*155-5)/2}" y="716">${t}</text>`;
 ids.forEach((id,k)=>{const x=x0+k*155;h+=`<g class="relato" role="button" tabindex="0" data-n="${id}" aria-label="${E[id][0]}"><rect x="${x}" y="734" width="150" height="62" rx="31"/>${txt(x+75,765,0,qb(E[id][0],15))}</g>`})})};
 const des=(n,a,b)=>{if(n>1)no(n,a,b);const f=pes(2*n),k=pes(2*n+1);if(f+k){const c=a+(b-a)*f/(f+k);if(f)des(2*n,a,c);if(k)des(2*n+1,c,b)}};
 const no=(n,a,b)=>{const g=ger(n),p=P[n],r0=R[g],r1=R[g+1],m=(a+b)/2,tg=g<3;
@@ -162,7 +173,8 @@ if(rol)$('det').scrollIntoView({block:'center'})};
 $('fan').onclick=e=>{const g=e.target.closest('g[data-n]');if(g)ver(g.dataset.n)};
 $('fan').onkeydown=e=>{const g=e.target.closest('g[data-n]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ver(g.dataset.n)}};
 $('fam').innerHTML=[
-['Filhos de José Onias e Josefa','Lado da mãe',['Juliana Oliveira Tavares|Casou com Jorge Tavares de Jesus','Veronica Oliveira','Adailson','Andrea Cristina|Casou com Fernando Alves de Carvalho, em memória. Tios e padrinhos de Jorge Victor']],
+['Filhos de José Onias e Josefa','Lado da mãe',['Juliana Oliveira Tavares|Casou com Jorge Tavares de Jesus','Veronica Oliveira','Adailson','Andrea Cristina|Madrinha de Jorge Victor. Foi casada com Fernando Alves de Carvalho']],
+['Avô de coração','De Jorge Victor e July Victoria',['Fernando Alves de Carvalho|Em memória. Padrinho de Jorge Victor, foi casado com Andrea Cristina']],
 ['Filhos de Antonio e Maria São Pedro','Lado do pai',['Jorge Tavares de Jesus','Roberto','Carlos','Cesar','E outros irmãos|Faltam os nomes']],
 ['Filhos de Jorge e Juliana','Irmãos',['Jorge Victor Oliveira Tavares','Jorge Valentim Oliveira Tavares','July Victoria Oliveira Tavares']],
 ['Filhos de Domingos e Leopoldina','Prováveis irmãos de José Oliveira Fernandes',['Guilhermino|Nascido em 1914','Euthymo|Nascido em 1918','Julia, Olivia e João|Sem data conferida']],
